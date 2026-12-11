@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tadpoles · Backyard Nebulae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=45d7c373">
+</head>
+<body>
+<header style="padding:36px 24px 22px"><h1 style="font-size:clamp(1.6rem,4vw,2.2rem)"><a href="../index.html">Backyard Nebulae</a></h1></header>
+<div class="pager"><a class="prev" rel="prev" href="soul.html">← Previous<br><small>Soul Nebula</small></a><a class="mid" href="../index.html">All images</a><a class="next" rel="next" href="thor.html">Next →<br><small>Thor&#x27;s Helmet</small></a></div>
+<section style="margin-top:24px">
+  <div class="frame"><img class="main" src="../img/tadpoles.jpg" alt="The Tadpoles"><img class="ann" src="../img/tadpoles_annotated.jpg" alt="" loading="lazy"></div>
+  <div class="meta">
+    <div>
+      <h2>The Tadpoles</h2>
+      <div class="cat">IC 410 · Sh2-236</div>
+      <ul class="facts">
+        <li>In the constellation Auriga · 12,000 light-years from Earth</li>
+        <li>Askar 120 · ASI2600MM Pro · 3 nm Hα / OIII</li>
+      </ul>
+      <button class="toggle">Show labels</button>
+      <button class="toggle wtoggle">Wallpapers</button>
+      <ul class="wlinks">
+        <li><b>Annotated</b><span class="sep">|</span><a href="../wall/tadpoles_wall_1080p.jpg">1080p</a><span class="sep">|</span><a href="../wall/tadpoles_wall_1440p.jpg">1440p</a></li>
+        <li><b>Framed and titled</b><span class="sep">|</span><a href="../wall/tadpoles_framed_titled_wall_1080p.jpg">1080p</a><span class="sep">|</span><a href="../wall/tadpoles_framed_titled_wall_1440p.jpg">1440p</a></li>
+      </ul>
+    </div>
+    <div>
+    <p class="blurb">IC 410 is a cloud of hydrogen gas more than 100 light-years across, about 12,000 light-years away. It glows because NGC 1893, a cluster of stars a few million years old, floods it with ultraviolet light. Hydrogen glows gold here; oxygen, which needs more energy, glows blue closer to the hottest stars. That light, and the particles the stars blow off, are eroding denser clumps into two tadpole shapes, each about 10 light-years long.</p>
+    </div>
+  </div>
+</section>
+<div class="pager"><a class="prev" rel="prev" href="soul.html">← Previous<br><small>Soul Nebula</small></a><a class="mid" href="../index.html">All images</a><a class="next" rel="next" href="thor.html">Next →<br><small>Thor&#x27;s Helmet</small></a></div>
+<footer style="padding-top:60px">Putney, Georgia · Askar 120 on a ZWO AM5</footer>
+<div id="zoom"><img alt=""></div>
+<script>
+  const f = document.querySelector('.frame'), b = document.querySelector('.toggle:not(.wtoggle)'), z = document.getElementById('zoom');
+  if (b) b.addEventListener('click', () => { f.classList.toggle('labels'); b.textContent = f.classList.contains('labels') ? 'Hide labels' : 'Show labels'; });
+  f.addEventListener('click', () => {
+    z.querySelector('img').src = f.classList.contains('labels') ? f.querySelector('.ann').src : f.querySelector('img').src;
+    z.style.display = 'flex';
+  });
+  z.addEventListener('click', () => z.style.display = 'none');
+  const wb = document.querySelector('.wtoggle'), wl = document.querySelector('.wlinks');
+  if (wb) wb.addEventListener('click', () => wl.classList.toggle('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') z.style.display = 'none';
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const l = document.querySelector('a[rel=prev]'), r = document.querySelector('a[rel=next]');
+    if (e.key === 'ArrowLeft' && l) location.href = l.href;
+    if (e.key === 'ArrowRight' && r) location.href = r.href;
+  });
+</script>
+</body>
+</html>
