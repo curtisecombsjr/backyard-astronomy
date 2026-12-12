@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leo Triplet · Backyard Nebulae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=45d7c373">
+</head>
+<body>
+<header style="padding:36px 24px 22px"><h1 style="font-size:clamp(1.6rem,4vw,2.2rem)"><a href="../index.html">Backyard Nebulae</a></h1></header>
+<div class="pager"><a class="prev" rel="prev" href="m15.html">← Previous<br><small>Great Pegasus Cluster</small></a><a class="mid" href="../index.html">All images</a><a class="next" rel="next" href="ngc7331.html">Next →<br><small>NGC 7331 and Stephan&#x27;s Quintet</small></a></div>
+<section style="margin-top:24px">
+  <div class="frame"><img class="main" src="../img/leotriplet.jpg" alt="Leo Triplet"><img class="ann" src="../img/leotriplet_annotated.jpg" alt="" loading="lazy"></div>
+  <div class="meta">
+    <div>
+      <h2>Leo Triplet</h2>
+      <div class="cat">M65 · NGC 3623 · M66 · NGC 3627 · NGC 3628 · Arp 317</div>
+      <ul class="facts">
+        <li>In the constellation Leo · 35 million light-years from Earth</li>
+        <li>34 minutes · 34 × 60 s · 2 nights · Dec 10 – 11, 2026</li>
+        <li>Askar 120 · ASI2600MM Pro · L G B (red synthesized from L)</li>
+      </ul>
+      <button class="toggle">Show labels</button>
+      <button class="toggle wtoggle">Wallpapers</button>
+      <ul class="wlinks">
+        <li><b>Annotated</b><span class="sep">|</span><a href="../wall/leotriplet_wall_1080p.jpg">1080p</a><span class="sep">|</span><a href="../wall/leotriplet_wall_1440p.jpg">1440p</a></li>
+        <li><b>Framed and titled</b><span class="sep">|</span><a href="../wall/leotriplet_framed_titled_wall_1080p.jpg">1080p</a><span class="sep">|</span><a href="../wall/leotriplet_framed_titled_wall_1440p.jpg">1440p</a></li>
+      </ul>
+    </div>
+    <div>
+    <p class="blurb">Three spiral galaxies, each about 100,000 light-years across, lie 35 million light-years away in Leo and are bound together by gravity. Their close passes over hundreds of millions of years likely bent the arms of M66 and pulled a faint plume of stars and gas from NGC 3628. We see NGC 3628 edge-on, so a dark lane of dust runs along its middle like the patty in a hamburger.</p>
+    </div>
+  </div>
+</section>
+<div class="pager"><a class="prev" rel="prev" href="m15.html">← Previous<br><small>Great Pegasus Cluster</small></a><a class="mid" href="../index.html">All images</a><a class="next" rel="next" href="ngc7331.html">Next →<br><small>NGC 7331 and Stephan&#x27;s Quintet</small></a></div>
+<footer style="padding-top:60px">Putney, Georgia · Askar 120 on a ZWO AM5</footer>
+<div id="zoom"><img alt=""></div>
+<script>
+  const f = document.querySelector('.frame'), b = document.querySelector('.toggle:not(.wtoggle)'), z = document.getElementById('zoom');
+  if (b) b.addEventListener('click', () => { f.classList.toggle('labels'); b.textContent = f.classList.contains('labels') ? 'Hide labels' : 'Show labels'; });
+  f.addEventListener('click', () => {
+    z.querySelector('img').src = f.classList.contains('labels') ? f.querySelector('.ann').src : f.querySelector('img').src;
+    z.style.display = 'flex';
+  });
+  z.addEventListener('click', () => z.style.display = 'none');
+  const wb = document.querySelector('.wtoggle'), wl = document.querySelector('.wlinks');
+  if (wb) wb.addEventListener('click', () => wl.classList.toggle('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') z.style.display = 'none';
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const l = document.querySelector('a[rel=prev]'), r = document.querySelector('a[rel=next]');
+    if (e.key === 'ArrowLeft' && l) location.href = l.href;
+    if (e.key === 'ArrowRight' && r) location.href = r.href;
+  });
+</script>
+</body>
+</html>
