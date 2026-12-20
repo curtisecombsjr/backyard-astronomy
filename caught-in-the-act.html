@@ -10,69 +10,23 @@
 </head>
 <body>
 <style>
-.dd { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-.dd .slide { display: none; }
-.dd .slide.on { display: block; }
-.dd h2 { font: 600 clamp(1.9rem, 5vw, 2.6rem)/1.1 "Cormorant Garamond", Georgia, serif; margin: 0 0 8px; text-align: center; }
-.dd .above { color: #d6d3cc; text-align: center; max-width: 620px; margin: 0 auto 22px; font-size: 1.04rem; }
-.dd .pic { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #000; }
-.dd .pic.gif, .dd .pic.tall { max-width: 600px; margin: 0 auto; }
-.dd .pic.tall { margin-top: 16px; }
-.dd .body p { margin: 0 0 1em; font-size: 1.04rem; color: #d6d3cc; }
-.dd .body { margin-top: 26px; }
-.dd .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
-.dd button { min-width: 104px; min-height: 44px; background: none; border: 1px solid var(--line); color: var(--text); font: 500 .95rem Inter, sans-serif; border-radius: 4px; cursor: pointer; }
-.dd button:hover, .dd button:focus-visible { border-color: var(--gold); color: var(--gold); }
-.dd .where { margin: 30px 0 0; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .9rem; }
-.dd .where img { display: block; width: 100%; max-width: 460px; height: auto; margin: 12px auto 0; border-radius: 6px; border: 1px solid var(--line); }
-.dd .where a, .dd .from a { color: var(--gold); }
-.dd .where a { display: block; }
-.dd .where img { margin-bottom: 10px; }
-.dd .from { margin: 0 0 12px; text-align: center; color: var(--muted); font-size: .92rem; }
+.ca { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.ca p { margin: 0 0 1em; font-size: 1.04rem; color: #d6d3cc; }
+.ca .night { margin: 0 0 44px; }
+.ca .night h2 { font: 600 1.5rem/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 14px; color: var(--gold); text-align: center; }
+.ca .night img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 18px; border-radius: 6px; border: 1px solid var(--line); background: #000; }
+.ca .about { border-top: 1px solid var(--line); padding-top: 30px; }
+.ca .about h2 { font: 600 1.5rem/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 14px; color: var(--gold); text-align: center; }
+nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 400px)); justify-content: center; }
 </style>
 <header>
   <h1>Caught in the Act</h1>
   <p>Things that moved or changed while the telescope was watching.</p>
 </header>
-<main class="dd">
-<article class="slide" data-id="asteroid-2026yv">
-  <h2>An asteroid on its way past Earth</h2>
-  <p class="from">December 19, 2026, in Andromeda</p>
-  <p class="above">The circle follows 2026 YV, an asteroid first spotted only a day earlier, as it crosses the stars about 920,000 miles away.</p>
-  <video class="pic" data-src="caught/asteroid-2026yv.mp4" data-poster="caught/asteroid-2026yv_poster.jpg" muted loop playsinline preload="none" aria-label="An asteroid on its way past Earth"></video>
-  
-  <div class="body">
-    <p>These are 40 real exposures of 30 seconds each, from 7:06 to 7:29 pm. In the top half the stars stay still and the asteroid crosses them. In those 23 minutes it moved almost two thirds of the width of the full Moon. It is so faint that one exposure barely shows it.</p>
-    <p>The bottom half follows the asteroid instead, averaging nine exposures at a time with the stars masked out. It looks like a streak because it kept moving during every exposure. The bright lines that flash across the top near the beginning look like satellites.</p>
-    <p>2026 YV is probably between 130 and 290 feet across, judging by how bright it is. It was nearly four times as far away as the Moon, so its light took five seconds to get here. It was moving at about 19,000 miles per hour compared to Earth.</p>
-    <p>The oldest observation in NASA&#x27;s records when this was shot was from December 18. From 15 observations NASA had already worked out its path, and the telescope was pointed at the spot where it was due. Its closest pass was predicted for December 21, at about 635,000 miles, so it isn&#x27;t a danger.</p>
-  </div>
-  
-</article>
-</main>
+<nav class="grid cag">
+  <a href="caught/asteroid-2026yv.html"><img src="caught/asteroid-2026yv_thumb.jpg" alt="Asteroid 2026 YV" loading="lazy"><span>Asteroid 2026 YV</span></a>
+</nav>
 <p style="text-align:center;padding:40px 0 0"><a href="index.html" style="color:var(--gold)">All pictures</a></p>
 <footer style="padding-top:60px">Putney, Georgia · Askar 120 on a ZWO AM5</footer>
-<script>
-{
-  const s = [...document.querySelectorAll('.slide')], top = document.querySelector('.dd');
-  let i = Math.max(0, s.findIndex(x => x.dataset.id === location.hash.slice(1)));
-  const show = (n, go) => {
-    i = (n + s.length) % s.length;
-    s.forEach((x, k) => x.classList.toggle('on', k === i));
-    document.querySelectorAll('.slide video').forEach(v => v.pause());
-    s[i].querySelectorAll('video').forEach(v => { if (v.dataset.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; delete v.dataset.src; } v.muted = true; v.currentTime = 0; v.play().catch(() => { v.controls = true; }); });
-    s[i].querySelectorAll('img[data-src]').forEach(m => { m.src = m.dataset.src; m.removeAttribute('data-src'); });
-    if (go) { history.replaceState(null, '', '#' + s[i].dataset.id); top.scrollIntoView(); }
-  };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(i + +b.dataset.go, true); });
-  document.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (e.key === 'ArrowLeft') show(i - 1, true);
-    if (e.key === 'ArrowRight') show(i + 1, true);
-  });
-  addEventListener('hashchange', () => { const n = s.findIndex(x => x.dataset.id === location.hash.slice(1)); if (n >= 0) show(n); });
-  show(i);
-}
-</script>
 </body>
 </html>
