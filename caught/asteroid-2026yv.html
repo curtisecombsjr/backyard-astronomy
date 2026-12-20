@@ -17,6 +17,10 @@
 .ca .night img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 18px; border-radius: 6px; border: 1px solid var(--line); background: #000; }
 .ca .about { border-top: 1px solid var(--line); padding-top: 30px; }
 .ca .about h2 { font: 600 1.5rem/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 14px; color: var(--gold); text-align: center; }
+.ca dl { display: grid; grid-template-columns: fit-content(34%) 1fr; margin: 0 0 26px; font-size: .98rem; }
+.ca dt, .ca dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.ca dt { color: var(--muted); padding-right: 22px; }
+.ca .about img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 24px; border-radius: 6px; border: 1px solid var(--line); }
 nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 400px)); justify-content: center; }
 </style>
 <header>
@@ -36,9 +40,18 @@ nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-
 </div>
 <div class="about">
   <h2>What it is</h2>
-  <p>2026 YV is probably between 130 and 290 feet across, judging by how bright it is. On December 19 it was nearly four times as far away as the Moon, so its light took five seconds to get here. It was moving at about 19,000 miles per hour compared to Earth.</p>
-  <p>The oldest observation in NASA&#x27;s records that night was from December 18. From 15 observations NASA had already worked out its path, and the telescope was pointed at the spot where it was due. Its closest pass was predicted for December 21, at about 635,000 miles, so it isn&#x27;t a danger.</p>
-  <p>The asteroid is so faint that one 30-second exposure barely shows it. It looks like a streak because it kept moving during every exposure.</p>
+  <dl>
+    <dt>Type</dt><dd>Apollo asteroid, the kind whose orbit crosses Earth&#x27;s</dd>
+    <dt>Size</dt><dd>about 130 to 290 feet across, judging by its brightness</dd>
+    <dt>Distance when filmed</dt><dd>about 920,000 miles, then 888,000 two hours later</dd>
+    <dt>Closest to Earth</dt><dd>635,000 miles on December 21, 2026, around 5 am in Georgia (2.7 times as far as the Moon)</dd>
+    <dt>Speed</dt><dd>about 19,700 miles per hour compared to Earth</dd>
+    <dt>First seen</dt><dd>December 18, 2026</dd>
+    <dt>One trip around the Sun</dt><dd>about 2.7 years, still a rough number</dd>
+  </dl>
+  <img src="asteroid-2026yv_path.jpg" alt="Drawing of the asteroid&#x27;s path past Earth, December 18 to 23, 2026: filmed December 19, closest on December 21 at 635,000 miles, well outside the Moon&#x27;s orbit" loading="lazy">
+  <p>The path and closest pass are NASA&#x27;s predictions. The oldest observation in NASA&#x27;s records the night it was filmed was from December 18. From just 15 observations NASA had already worked out where it would be, and the telescope was pointed at that spot. It passes well outside the Moon&#x27;s orbit, so it isn&#x27;t a danger.</p>
+  <p>It&#x27;s so faint that one 30-second exposure barely shows it. It looks like a streak because it kept moving during every exposure.</p>
 </div>
 </main>
 <p style="text-align:center;padding:40px 0 0"><a href="../caught-in-the-act.html" style="color:var(--gold)">Everything caught in the act</a></p>
