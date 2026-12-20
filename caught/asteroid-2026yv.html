@@ -21,9 +21,11 @@
 .ca dt, .ca dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .ca dt { color: var(--muted); padding-right: 22px; }
 .ca .about img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 24px; border-radius: 6px; border: 1px solid var(--line); }
+.ca .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 26px; color: var(--muted); font-size: .9rem; }
+.ca .nav a { min-width: 104px; min-height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; border: 1px solid var(--line); color: var(--text); font: 500 .95rem Inter, sans-serif; border-radius: 4px; }
+.ca .nav a:hover, .ca .nav a:focus-visible { border-color: var(--gold); color: var(--gold); }
 nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 400px)); justify-content: center; }
 </style>
-<div class="pager"><em class="prev">← Previous</em><a class="mid" href="../caught-in-the-act.html">All catches</a><a class="next" rel="next" href="wasp-50b.html">Next →<br><small>Planet WASP-50 b</small></a></div>
 <header>
   <h1>Asteroid 2026 YV</h1>
   <p>An asteroid on its way past Earth, caught one day after the first sighting on record.</p>
@@ -32,6 +34,7 @@ nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-
 <div class="night">
   <h2>December 19, 2026, 7:06 to 7:29 pm</h2>
   <img src="asteroid-2026yv_2026-12-19_1.gif" alt="Asteroid 2026 YV, December 19, 2026, 7:06 to 7:29 pm">
+<div class="nav"><a rel="prev" href="wasp-50b.html">← Back</a><span>1 of 2</span><a rel="next" href="wasp-50b.html">Next →</a></div>
   <p>40 exposures of 30 seconds each, with the asteroid about 920,000 miles away. In the top half the stars stay still and the circle follows the asteroid as it crosses them. In those 23 minutes it moved almost two thirds of the width of the full Moon. The bottom half follows the asteroid instead, averaging nine exposures at a time with the stars masked out. The bright lines that flash across the top near the beginning look like satellites.</p>
 </div>
 <div class="night">
@@ -54,8 +57,10 @@ nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-
   <p>The path and closest pass are NASA&#x27;s predictions. The oldest observation in NASA&#x27;s records the night it was filmed was from December 18. From just 15 observations NASA had already worked out where it would be, and the telescope was pointed at that spot. It passes well outside the Moon&#x27;s orbit, so it isn&#x27;t a danger.</p>
   <p>It&#x27;s so faint that one 30-second exposure barely shows it. It looks like a streak because it kept moving during every exposure.</p>
 </div>
+<div class="nav"><a rel="prev" href="wasp-50b.html">← Back</a><span>1 of 2</span><a rel="next" href="wasp-50b.html">Next →</a></div>
 </main>
-<div class="pager"><em class="prev">← Previous</em><a class="mid" href="../caught-in-the-act.html">All catches</a><a class="next" rel="next" href="wasp-50b.html">Next →<br><small>Planet WASP-50 b</small></a></div>
+<p style="text-align:center;padding:40px 0 0"><a href="../index.html" style="color:var(--gold)">All pictures</a></p>
+<p style="text-align:center;margin:14px 0 0"><a href="../caught-in-the-act.html" style="color:var(--gold)">Everything caught in the act</a></p>
 <footer style="padding-top:60px">Putney, Georgia · Askar 120 on a ZWO AM5</footer>
 <script>document.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; const a = document.querySelector(e.key === 'ArrowLeft' ? 'a[rel=prev]' : e.key === 'ArrowRight' ? 'a[rel=next]' : 'x'); if (a) location.href = a.href; });</script>
 </body>
