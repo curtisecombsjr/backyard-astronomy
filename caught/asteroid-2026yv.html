@@ -23,6 +23,7 @@
 .ca .about img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 24px; border-radius: 6px; border: 1px solid var(--line); }
 nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 400px)); justify-content: center; }
 </style>
+<div class="pager"><em class="prev">← Previous</em><a class="mid" href="../caught-in-the-act.html">All catches</a><a class="next" rel="next" href="wasp-50b.html">Next →<br><small>Planet WASP-50 b</small></a></div>
 <header>
   <h1>Asteroid 2026 YV</h1>
   <p>An asteroid on its way past Earth, caught one day after the first sighting on record.</p>
@@ -54,7 +55,8 @@ nav.grid.cag { max-width: 860px; margin: 0 auto; padding: 0 24px; grid-template-
   <p>It&#x27;s so faint that one 30-second exposure barely shows it. It looks like a streak because it kept moving during every exposure.</p>
 </div>
 </main>
-<p style="text-align:center;padding:40px 0 0"><a href="../caught-in-the-act.html" style="color:var(--gold)">Everything caught in the act</a></p>
+<div class="pager"><em class="prev">← Previous</em><a class="mid" href="../caught-in-the-act.html">All catches</a><a class="next" rel="next" href="wasp-50b.html">Next →<br><small>Planet WASP-50 b</small></a></div>
 <footer style="padding-top:60px">Putney, Georgia · Askar 120 on a ZWO AM5</footer>
+<script>document.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; const a = document.querySelector(e.key === 'ArrowLeft' ? 'a[rel=prev]' : e.key === 'ArrowRight' ? 'a[rel=next]' : 'x'); if (a) location.href = a.href; });</script>
 </body>
 </html>
